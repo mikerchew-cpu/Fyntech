@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fyntech Sdn Bhd | AI金融外包解決方案與人才招募</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Noto Sans TC', 'Poppins', sans-serif;
+    line-height:1.6;
+    color:#333;
+    background:#f5f7fa;
+    scroll-behavior: smooth;
+}
+
+header{
+    background:linear-gradient(135deg,#0f172a,#1e3a8a);
+    color:white;
+    padding:15px 0;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo-container{
+    display: flex;
+    flex-direction: column;
+}
+
+.logo{
+    font-size:26px;
+    font-weight:700;
+    color:#38bdf8;
+    letter-spacing: 1px;
+}
+
+.logo-sub {
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+.nav-menu {
+    display:flex;
+    align-items: center;
+    list-style:none;
+}
+
+nav ul li{
+    margin-left:20px;
+}
+
+nav ul li a{
+    color:#e2e8f0;
+    text-decoration:none;
+    font-weight:500;
+    font-size: 15px;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover{
+    color: #38bdf8;
+}
+
+/* Language Switcher */
+.lang-switch {
+    display: flex;
+    gap: 5px;
+    margin-left: 25px;
+    background: #1e293b;
+    padding: 4px;
+    border-radius: 6px;
+}
+
+.lang-btn {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    padding: 4px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.lang-btn.active {
+    background: #38bdf8;
+    color: #0f172a;
+}
+
+.hero{
+    background:
+    linear-gradient(rgba(15,23,42,0.85),rgba(15,23,42,0.85)),
+    url('https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=2070&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+    color:white;
+    padding:140px 20px;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:46px;
+    margin-bottom:20px;
+    line-height: 1.3;
+}
+
+.hero p{
+    font-size:18px;
+    max-width:850px;
+    margin:20px auto 40px auto;
+    color: #cbd5e1;
+}
+
+.btn{
+    display:inline-block;
+    padding:14px 32px;
+    background:#38bdf8;
+    color:#0f172a;
+    text-decoration:none;
+    border-radius:8px;
+    font-weight:600;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    background: #7dd3fc;
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid #38bdf8;
+    color: #38bdf8;
+    margin-left: 15px;
+}
+
+.btn-outline:hover {
+    background: #38bdf8;
+    color: #0f172a;
+}
+
+section{
+    padding:90px 0;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.section-title h2{
+    font-size:36px;
+    color:#0f172a;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.section-title h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background: #38bdf8;
+    border-radius: 2px;
+}
+
+/* Bilingual Text Wrapper */
+.lang-en {
+    display: block;
+    font-size: 0.85em;
+    color: #64748b;
+    font-weight: 400;
+    margin-top: 5px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.hero .lang-en {
+    color: #94a3b8;
+    font-size: 0.55em;
+    display: block;
+    margin-top: 10px;
+}
+
+.about{
+    background:white;
+}
+
+.about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    align-items:center;
+}
+
+.about img{
+    width:100%;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+.about p {
+    margin-bottom: 15px;
+    color: #475569;
+    text-align: justify;
+}
+
+.solutions{
+    background:#eef2ff;
+}
+
+.solution-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:white;
+    padding:35px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.05);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 15px 30px rgba(0,0,0,0.1);
+}
+
+.card h3{
+    margin-bottom:10px;
+    color:#1e3a8a;
+    font-size: 20px;
+}
+
+.card p {
+    color: #475569;
+    font-size: 15px;
+}
+
+/* Careers Section */
+.careers {
+    background: #f8fafc;
+}
+
+.job-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.job-card {
+    background: white;
+    border-left: 5px solid #1e3a8a;
+    padding: 30px;
+    border-radius: 0 12px 12px 0;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.2s;
+}
+
+.job-card:hover {
+    border-left-color: #38bdf8;
+    transform: translateX(5px);
+}
+
+.job-info h3 {
+    color: #0f172a;
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+
+.job-meta {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.job-meta span {
+    background: #f1f5f9;
+    padding: 2px 10px;
+    border-radius: 4px;
+}
+
+.job-details ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.job-details li {
+    font-size: 14px;
+    color: #475569;
+    margin-bottom: 5px;
+    position: relative;
+    padding-left: 15px;
+}
+
+.job-details li::before {
+    content: "•";
+    color: #38bdf8;
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+}
+
+.job-apply {
+    text-align: right;
+}
+
+.regions{
+    background:#0f172a;
+    color:white;
+    text-align:center;
+}
+
+.region-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+    margin-top:40px;
+}
+
+.region-box{
+    background:#1e293b;
+    padding:35px;
+    border-radius:12px;
+    border: 1px solid #334155;
+}
+
+.region-box h3 {
+    font-size: 22px;
+    color: #38bdf8;
+}
+
+.contact{
+    background:white;
+}
+
+.contact-box{
+    max-width:800px;
+    margin:auto;
+    text-align:center;
+    background:#f8fafc;
+    padding:50px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+.contact-box h3{
+    margin-bottom:20px;
+    color:#1e3a8a;
+    font-size: 28px;
+}
+
+.contact-box p {
+    color: #475569;
+    font-size: 16px;
+}
+
+footer{
+    background:#020617;
+    color:#94a3b8;
+    text-align:center;
+    padding:30px 20px;
+    font-size: 14px;
+    border-top: 1px solid #1e293b;
+}
+
+/* Language Filter Implementation Mechanics */
+html[lang="zh-TW"] .eng-only { display: none !important; }
+html[lang="en"] .zhtw-only { display: none !important; }
+
+@media(max-width:992px){
+    .about-grid { grid-template-columns: 1fr; }
+    .job-card { flex-direction: column; align-items: flex-start; gap: 20px; }
+    .job-apply { text-align: left; width: 100%; }
+}
+
+@media(max-width:768px){
+    .hero h1{ font-size:32px; }
+    nav{ flex-direction:column; gap: 15px; }
+    .nav-menu { flex-wrap: wrap; justify-content: center; gap: 10px; }
+    nav ul li { margin: 0 10px; }
+    .lang-switch { margin-left: 0; margin-top: 10px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container">
+<nav>
+<div class="logo-container">
+    <div class="logo">FYNTECH</div>
+    <div class="logo-sub zhtw-only">智能金融委外解決方案</div>
+    <div class="logo-sub eng-only">AI Financial Outsourcing</div>
+</div>
+
+<ul class="nav-menu">
+<li>
+    <a href="#about">
+        <span class="zhtw-only">關於我們</span><span class="eng-only">About</span>
+    </a>
+</li>
+<li>
+    <a href="#solutions">
+        <span class="zhtw-only">解決方案</span><span class="eng-only">Solutions</span>
+    </a>
+</li>
+<li>
+    <a href="#careers">
+        <span class="zhtw-only">人才招募</span><span class="eng-only">Careers</span>
+    </a>
+</li>
+<li>
+    <a href="#regions">
+        <span class="zhtw-only">服務區域</span><span class="eng-only">Coverage</span>
+    </a>
+</li>
+<li>
+    <a href="#contact">
+        <span class="zhtw-only">聯絡我們</span><span class="eng-only">Contact</span>
+    </a>
+</li>
+</ul>
+
+<div class="lang-switch">
+    <button class="lang-btn active" onclick="setLang('zh-TW')">繁中</button>
+    <button class="lang-btn" onclick="setLang('en')">EN</button>
+</div>
+</nav>
+</div>
+</header>
+
+<section class="hero">
+<div class="container">
+    <h1 class="zhtw-only">AI 驅動型金融外包解決方案</h1>
+    <h1 class="eng-only">AI-Powered Financial Outsourcing Solutions</h1>
+    
+    <p class="zhtw-only">Fyntech 為東南亞及台灣地區的金融機構、金融科技（Fintech）公司與數位平台，提供全方位智能後端委外、AI 自動化、客戶服務、欺詐檢測、技術支持及營運解決方案。</p>
+    <p class="eng-only">Fyntech provides intelligent backend outsourcing, AI automation, customer service, fraud detection, technical support, and operational solutions for financial institutions and fintech companies across Southeast Asia and Taiwan.</p>
+    
+    <div style="margin-top: 30px;">
+        <a href="#contact" class="btn">
+            <span class="zhtw-only">業務諮詢</span><span class="eng-only">Contact Us</span>
+        </a>
+        <a href="#careers" class="btn btn-outline">
+            <span class="zhtw-only">加入我們</span><span class="eng-only">Join Our Team</span>
+        </a>
+    </div>
+</div>
+</section>
+
+<section class="about" id="about">
+<div class="container">
+<div class="section-title">
+    <h2>
+        <span class="zhtw-only">關於我們</span><span class="eng-only">About Us</span>
+    </h2>
+</div>
+
+<div class="about-grid">
+    <div>
+        <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=2070&auto=format&fit=crop" alt="Office">
+    </div>
+    <div>
+        <h3 style="font-size:28px;margin-bottom:20px;color:#1e3a8a;">
+            <span class="zhtw-only">我們是誰</span><span class="eng-only">Who We Are</span>
+        </h3>
+        
+        <div class="zhtw-only">
+            <p>Fyntech Sdn Bhd 是一家總部位於馬來西亞的 AI 與外包解決方案技術服務商，專注於為金融機構、數位金融平台及跨國商業實體提供高效的後端營運體系。</p>
+            <p>我們將專業的人力經驗與領先的 AI 自動化架構（包含基於 Claude 架構開發的客製化 AI 服務）深度融合，協助企業優化流程、降低營運成本、落實智能化客戶支持、並全方位強化風控防堵與欺詐監測能力。</p>
+            <p>我們的服務網路與營運方案全面支援現代化跨國企業，目前深耕市場包含台灣、馬來西亞、新加坡及印尼。</p>
+        </div>
+        
+        <div class="eng-only">
+            <p>Fyntech Sdn Bhd is a Malaysia-based AI and outsourcing solutions provider, specializing in robust backend operational workflows for financial institutions, fintech digital platforms, and enterprise commercial clients.</p>
+            <p>We blend deep human asset capabilities with advanced AI architectures—including custom deployed Claude-based intelligent engines—to help corporations re-engineer workflows, slash operational expenditure, elevate client front-lines, and lock down security threat matrices through predictive fraud analytics.</p>
+            <p>Our localized frameworks are architected to support agile cross-border setups across Taiwan, Malaysia, Singapore, and Indonesia.</p>
+        </div>
+    </div>
+</div>
+</div>
+</section>
+
+<section class="solutions" id="solutions">
+<div class="container">
+<div class="section-title">
+    <h2>
+        <span class="zhtw-only">核心解決方案</span><span class="eng-only">Our Solutions</span>
+    </h2>
+</div>
+
+<div class="solution-grid">
+    <div class="card">
+        <h3>
+            <span class="zhtw-only">AI 智能客戶服務</span><span class="eng-only">AI Customer Service</span>
+        </h3>
+        <p class="zhtw-only">智能 Chatbot 部署、虛擬客服助理、多語言切換客服、即時在線文字支持，為金融機構搭建高滿意度的客戶交互生態。</p>
+        <p class="eng-only">AI chatbot deployment, virtual customer assistants, multilingual desk engines, live chat support, and intelligent customer relationship structures built for institutional financial lines.</p>
+    </div>
+
+    <div class="card">
+        <h3>
+            <span class="zhtw-only">AI 欺詐防範監測</span><span class="eng-only">AI Fraud Detection</span>
+        </h3>
+        <p class="zhtw-only">配置高階 AI 風控追蹤系統，即時辨識可疑交易行為、洗錢異常模式、數位帳戶營運風險，全面防堵資安資產漏洞。</p>
+        <p class="eng-only">Advanced AI tracking matrices engineered to evaluate suspicious financial behaviors, transactional anomalies, operational compliance risks, and illicit multi-pattern fraud runs in real time.</p>
+    </div>
+
+    <div class="card">
+        <h3>
+            <span class="zhtw-only">AI 商業數據分析</span><span class="eng-only">AI Analytics</span>
+        </h3>
+        <p class="zhtw-only">數據驅動型商業智能（BI）、預測性業務洞察、每日 KPI 即時追蹤面板，將龐雜金融數據轉化為可執行的管理決策。</p>
+        <p class="eng-only">Data-driven business intelligence (BI), predictive insights, live KPI monitoring dashboards, and deep visual processing that translates complex big data into executable management decisions.</p>
+    </div>
+
+    <div class="card">
+        <h3>
+            <span class="zhtw-only">AI 工作流優化與自動化</span><span class="eng-only">AI Workforce Optimization</span>
+        </h3>
+        <p class="zhtw-only">RPA 流程自動化、營運效率瓶頸分析、AI 輔助型辦公套件整合，全面推動企業內部流程的數位化轉型。</p>
+        <p class="eng-only">Robotic Process Automation (RPA), corporate efficiency bottleneck analysis, and hybrid human-AI production solutions designed to accelerate large-scale digital transformations.</p>
+    </div>
+
+    <div class="card">
+        <h3>
+            <span class="zhtw-only">AI 智能人力資源管理</span><span class="eng-only">AI HRM Solutions</span>
+        </h3>
+        <p class="zhtw-only">AI 智能履歷篩選與媒合、員工績效數據化分析、人資行政流程自動化、高效排班與出勤智慧管理系統。</p>
+        <p class="eng-only">Automated talent screening mechanics, employee analytics, internal human capital workflow optimizations, and intelligent attendance/roster monitoring utilities.</p>
+    </div>
+
+    <div class="card">
+        <h3>
+            <span class="zhtw-only">AI 企業知識庫管理</span><span class="eng-only">AI Knowledge Management</span>
+        </h3>
+        <p class="zhtw-only">打造企業級內部 AI 知識大腦、長篇文檔智能摘要、SOP 標準作業程序智慧檢索、加速新進員工培訓周期。</p>
+        <p class="eng-only">Enterprise-grade custom knowledge hubs, semantic document search engines, automated SOP summaries, and smart internal corporate knowledge extraction utilities.</p>
+    </div>
+</div>
+</div>
+</section>
+
+<section class="careers" id="careers">
+<div class="container">
+<div class="section-title">
+    <h2>
+        <span class="zhtw-only">精選人才招募</span><span class="eng-only">Career Opportunities</span>
+    </h2>
+</div>
+
+<div class="job-grid">
+    <!-- Job 1 -->
+    <div class="job-card">
+        <div class="job-info">
+            <h3>
+                <span class="zhtw-only">AI 系統工程師 (Claude 平台整合)</span>
+                <span class="eng-only">AI Systems Engineer (Claude Platform Integration)</span>
+            </h3>
+            <div class="job-meta">
+                <span><b class="zhtw-only">部門：</b><b class="eng-only">Dept: </b>Tech & Innovation</span>
+                <span><b class="zhtw-only">地點：</b><b class="eng-only">Loc: </b>Kuala Lumpur / Remote (Taiwan)</span>
+                <span>Full-Time</span>
+            </div>
+            <div class="job-details">
+                <ul class="zhtw-only">
+                    <li>負責將 Claude LLM API 深度整合至公司金融客服及後端自動化產品線中。</li>
+                    <li>優化 Prompt Engineering（提示詞工程）以確保金融業務場景下 AI 回覆的精準度。</li>
+                    <li>需具備 Python、API 開發經驗，並熟悉大型語言模型應用部署。</li>
+                </ul>
+                <ul class="eng-only">
+                    <li>Design and scale core API integrations linking Claude LLM frameworks to financial backend products.</li>
+                    <li>Refine prompt engineering topologies to guarantee extreme precision across compliance-heavy runtimes.</li>
+                    <li>Required: Deep proficiency in Python, RESTful REST integration, and LLM production cycles.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="job-apply">
+            <a href="mailto:hrm@fyntech-global.com?subject=Application for AI Systems Engineer" class="btn">
+                <span class="zhtw-only">立即應徵</span><span class="eng-only">Apply Now</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Job 2 -->
+    <div class="job-card">
+        <div class="job-info">
+            <h3>
+                <span class="zhtw-only">高級金融數據分析師</span>
+                <span class="eng-only">Senior Financial Data Analyst</span>
+            </h3>
+            <div class="job-meta">
+                <span><b class="zhtw-only">部門：</b><b class="eng-only">Dept: </b>Analytics & BI</span>
+                <span><b class="zhtw-only">地點：</b><b class="eng-only">Loc: </b>Kuala Lumpur</span>
+                <span>Full-Time</span>
+            </div>
+            <div class="job-details">
+                <ul class="zhtw-only">
+                    <li>建構與維護金融與外包業務的即時 KPI 追蹤儀表板。</li>
+                    <li>運用統計模型與機器學習進行預測性業務洞察，協助管理層優化人力成本與產出。</li>
+                    <li>需精通 SQL、Tableau / PowerBI，具備金融科技或 BPO 外包產業經驗者優先。</li>
+                </ul>
+                <ul class="eng-only">
+                    <li>Architect and govern active data infrastructure tracking operational KPIs for multi-regional BPO flows.</li>
+                    <li>Build predictive models detailing human-to-AI productivity balances and financial scaling limits.</li>
+                    <li>Required: Advanced SQL skills, Tableau/PowerBI domain knowledge, and a background in Fintech or BPO operations.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="job-apply">
+            <a href="mailto:hrm@fyntech-global.com?subject=Application for Senior Financial Data Analyst" class="btn">
+                <span class="zhtw-only">立即應徵</span><span class="eng-only">Apply Now</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Job 3 -->
+    <div class="job-card">
+        <div class="job-info">
+            <h3>
+                <span class="zhtw-only">AI 金融風控監測專員 (中文/英文)</span>
+                <span class="eng-only">AI Financial Risk & Fraud Monitor (Bilingual)</span>
+            </h3>
+            <div class="job-meta">
+                <span><b class="zhtw-only">部門：</b><b class="eng-only">Dept: </b>Risk Operations</span>
+                <span><b class="zhtw-only">地點：</b><b class="eng-only">Loc: </b>Kuala Lumpur / Taipei</span>
+                <span>Full-Time / Shift</span>
+            </div>
+            <div class="job-details">
+                <ul class="zhtw-only">
+                    <li>協同 AI 風控追蹤系統，即時審查與覆核亞洲區跨國電子錢包、數位銀行之異常交易。</li>
+                    <li>協助標註並優化欺詐特徵模型，降低系統假警報率，維護資產安全。</li>
+                    <li>需具備流利的中文與英文讀寫能力，能適應排班制，有金融洗錢防制（AML）經驗尤佳。</li>
+                </ul>
+                <ul class="eng-only">
+                    <li>Operate hand-in-hand with custom risk-tracking AI models to verify cross-border transaction anomalies.</li>
+                    <li>Classify ongoing attack vectors to continually improve system accuracy and reduce false-positive metrics.</li>
+                    <li>Required: Fluent in written/spoken Mandarin and English. Open to shift structures; AML/KYC familiarity is a plus.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="job-apply">
+            <a href="mailto:hrm@fyntech-global.com?subject=Application for AI Financial Risk Monitor" class="btn">
+                <span class="zhtw-only">立即應徵</span><span class="eng-only">Apply Now</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Job 4 -->
+    <div class="job-card">
+        <div class="job-info">
+            <h3>
+                <span class="zhtw-only">HRM 人資營運與專案專員</span>
+                <span class="eng-only">HRM Operations & Project Specialist</span>
+            </h3>
+            <div class="job-meta">
+                <span><b class="zhtw-only">部門：</b><b class="eng-only">Dept: </b>Human Resource Management</span>
+                <span><b class="zhtw-only">地點：</b><b class="eng-only">Loc: </b>Kuala Lumpur</span>
+                <span>Full-Time</span>
+            </div>
+            <div class="job-details">
+                <ul class="zhtw-only">
+                    <li>負責跨國科技/外包人才的招聘事務，並實際應用 AI 人資管理工具優化招募流程。</li>
+                    <li>管理跨區團隊（包含馬來西亞與台灣遠端技術團隊）的出勤考核與績效數據收集。</li>
+                    <li>具備良好的溝通協調能力，協助打造高效且適應數位轉型的現代化工作環境。</li>
+                </ul>
+                <ul class="eng-only">
+                    <li>Oversee cross-border talent acquisition sprints leveraging cutting-edge internal AI matching infrastructure.</li>
+                    <li>Manage performance metrics tracking, attendance audits, and policy alignments for distributed localized offices.</li>
+                    <li>Required: Sharp cross-cultural communication capability and a keen interest in modern automated HR tech workflows.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="job-apply">
+            <a href="mailto:hrm@fyntech-global.com?subject=Application for HRM Specialist" class="btn">
+                <span class="zhtw-only">立即應徵</span><span class="eng-only">Apply Now</span>
+            </a>
+        </div>
+    </div>
+</div>
+</div>
+</section>
+
+<section class="regions" id="regions">
+<div class="container">
+<div class="section-title">
+    <h2 style="color:white;">
+        <span class="zhtw-only">亞太區服務覆蓋</span><span class="eng-only">Regional Coverage</span>
+    </h2>
+</div>
+
+<div class="region-grid">
+    <div class="region-box">
+        <h3>台灣 <span class="lang-en" style="color:#94a3b8">Taiwan</span></h3>
+    </div>
+    <div class="region-box">
+        <h3>馬來西亞 <span class="lang-en" style="color:#94a3b8">Malaysia</span></h3>
+    </div>
+    <div class="region-box">
+        <h3>新加坡 <span class="lang-en" style="color:#94a3b8">Singapore</span></h3>
+    </div>
+    <div class="region-box">
+        <h3>印尼 <span class="lang-en" style="color:#94a3b8">Indonesia</span></h3>
+    </div>
+</div>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="container">
+<div class="section-title">
+    <h2>
+        <span class="zhtw-only">聯絡我們</span><span class="eng-only">Contact Us</span>
+    </h2>
+</div>
+
+<div class="contact-box">
+    <h3>Fyntech Sdn Bhd</h3>
+    
+    <p class="zhtw-only">
+        馬來西亞吉隆坡, 文良港,<br>
+        Starparc Commercial Centre, F3-02<br>
+    </p>
+    <p class="eng-only">
+        F3-02, Starparc Commercial Centre,<br>
+        Setapak, Kuala Lumpur, Malaysia
+    </p>
+    
+    <br>
+    
+    <p style="font-weight: 600;">
+        <span class="zhtw-only">人才招募與業務商務信箱：</span>
+        <span class="eng-only">HRM & Business Inquiries: </span>
+        <a href="mailto:hrm@fyntech-global.com" style="color: #1e3a8a; text-decoration: none;">hrm@fyntech-global.com</a>
+    </p>
+    
+    <br>
+    <a href="mailto:hrm@fyntech-global.com?subject=General Inquiry to Fyntech" class="btn">
+        <span class="zhtw-only">發送電子郵件</span><span class="eng-only">Send Email</span>
+    </a>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="container">
+    <p>© 2026 Fyntech Sdn Bhd. All Rights Reserved. | <span class="zhtw-only">版權所有 翻版必究</span></p>
+</div>
+</footer>
+
+<script>
+function setLang(lang) {
+    document.documentElement.setAttribute('lang', lang);
+    const buttons = document.querySelectorAll('.lang-btn');
+    buttons.forEach(btn => btn.classList.remove('active'));
+    if (lang === 'zh-TW') {
+        buttons[0].classList.add('active');
+    } else {
+        buttons[1].classList.add('active');
+    }
+}
+</script>
+
+</body>
+</html>
